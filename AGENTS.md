@@ -21,6 +21,7 @@ Use the conda `nodejs` environment for Node commands. Preferred binary: `/Users/
 - `npm run dev` - start the Electron development app.
 - `npm run build` - type-check and compile a production bundle.
 - `npm run typecheck` - run TypeScript checks without bundling.
+- `npm test` - run Node's built-in test runner against TypeScript tests.
 - `npm run lint` - currently aliases the type check.
 - `rg --files` - list project files quickly.
 

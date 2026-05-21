@@ -100,6 +100,10 @@ h2 {
   margin-bottom: 16px;
 }
 
+.panel-title h2 {
+  flex: 1;
+}
+
 .input-panel {
   display: flex;
   flex-direction: column;
@@ -115,7 +119,8 @@ h2 {
 }
 
 .tool-button,
-.primary-button {
+.primary-button,
+.icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -127,6 +132,12 @@ h2 {
   color: #26231e;
   cursor: default;
   font-weight: 700;
+}
+
+.icon-button {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
 }
 
 .primary-button {
@@ -174,7 +185,7 @@ textarea {
 
 .runtime-grid {
   display: grid;
-  grid-template-columns: 160px 160px 1fr;
+  grid-template-columns: 140px 180px minmax(180px, 1fr);
   gap: 12px;
   margin: 0 0 16px;
 }
@@ -198,4 +209,13 @@ dd {
   margin: 8px 0 0;
   color: #26231e;
   font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ok-text {
+  color: #245b36;
+}
+
+.warn-text {
+  color: #8a4d1f;
 }

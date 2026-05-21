@@ -1,5 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import { join } from 'node:path';
+import { detectRscript } from './runtime/rscript';
 import type { RuntimeStatus } from '../shared/runtime';
 
 function createWindow(): void {
@@ -25,12 +26,17 @@ function createWindow(): void {
   }
 }
 
-function getRuntimeStatus(): RuntimeStatus {
+async function getRuntimeStatus(): Promise<RuntimeStatus> {
+  const rscript = await detectRscript();
+
   return {
     ok: true,
-    rAvailable: false,
+    rAvailable: rscript.available,
     appVersion: app.getVersion(),
-    message: 'Desktop shell is running. R runtime check is not implemented yet.'
+    message: rscript.available
+      ? 'Desktop shell is running and Rscript is available.'
+      : 'Desktop shell is running. Rscript is not ready.',
+    rscript
   };
 }
 
@@ -50,4 +56,3 @@ app.on('window-all-closed', () => {
     app.quit();
   }
 });
-

@@ -4,7 +4,7 @@ fig2Rcode is an early local-first desktop app for turning research data and a ta
 
 ## Status
 
-This repository is at the project scaffold stage. It does not yet generate or execute R plotting code. The next planned milestone is local `Rscript` detection from the Electron main process.
+This repository is at the early runtime stage. It does not yet generate or execute R plotting code, but the Electron main process can detect local `Rscript` availability and return version details through IPC.
 
 ## Tech Stack
 
@@ -27,6 +27,7 @@ Useful commands:
 ```bash
 npm run typecheck
 npm run build
+npm test
 npm audit
 ```
 
