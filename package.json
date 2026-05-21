@@ -1,0 +1,41 @@
+{
+  "name": "fig2rcode",
+  "version": "0.1.0",
+  "description": "Local-first desktop agent for reproducing research plots with R.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JohnnyChen1113/fig2Rcode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JohnnyChen1113/fig2Rcode/issues"
+  },
+  "homepage": "https://github.com/JohnnyChen1113/fig2Rcode#readme",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "lint": "npm run typecheck"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@swc/core": "^1.15.33",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^42.2.0",
+    "electron-vite": "^5.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^7.3.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
